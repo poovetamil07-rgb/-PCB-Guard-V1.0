@@ -37,6 +37,9 @@ simulated and are not collected from physical hardware.
 - `KiCad_Schematic/` - KiCad schematic files
 - `LTspice/` - LTspice simulation files
 - `Dashboard/` - Flask dashboard application
+- ## Dashboard Preview
+
+![PCB Guard Dashboard](Dashboard/PCB_Guard_Dashboard.png)
 
 ## Project Status
 Virtual design and simulation completed.
