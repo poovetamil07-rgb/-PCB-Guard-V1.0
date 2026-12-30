@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCB Guard V1.0 | Monitoring Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>PCB GUARD V1.0</h1>
+    <h2>Power Protection & Monitoring System</h2>
+
+    <div class="status">SIMULATION MODE – NO LIVE HARDWARE</div>
+
+    <div class="system-health">
+        <span id="systemHealth">SYSTEM HEALTHY</span>
+    </div>
+
+
+<div class="dashboard-layout">
+
+    <!-- LEFT: SYSTEM MONITORING -->
+    <div class="left-panel">
+        <h3>System Monitoring</h3>
+
+        <div class="monitoring-grid">
+
+            <div class="card">
+                <h4>Input Voltage</h4>
+                <p id="voltage">12.00 V</p>
+            </div>
+
+            <div class="card">
+                <h4>Load Current</h4>
+                <p id="current">0.36 A</p>
+            </div>
+
+            <div class="card">
+                <h4>Load Power</h4>
+                <p id="power">4.35 W</p>
+            </div>
+
+            <div class="card">
+                <h4>Temperature</h4>
+                <p id="temperature">25 °C</p>
+            </div>
+
+            <div class="card">
+                <h4>Load Switch Status</h4>
+                <p id="loadStatus">ON</p>
+            </div>
+
+            <div class="card">
+                <h4>Fault Status</h4>
+                <p id="faultStatus">NORMAL</p>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RIGHT: GRAPH AND CONTROLS -->
+    <div class="right-panel">
+
+        <div class="graph-section">
+            <h3>Voltage Monitoring – Real-Time Simulation</h3>
+            <canvas id="voltageChart"></canvas>
+        </div>
+
+        <h3>Fault Simulation Control</h3>
+
+        <div class="fault-controls">
+            <button onclick="setMode('normal')">Normal Mode</button>
+            <button onclick="setMode('overvoltage')">Overvoltage Test</button>
+            <button onclick="setMode('overtemperature')">Overtemperature Test</button>
+        </div>
+        
+<div id="faultAlert" class="fault-alert">
+    <div class="alert-heading">
+        <span id="alertIcon">✓</span>
+        <strong id="alertTitle">SYSTEM NORMAL</strong>
+    </div>
+
+    <p id="alertMessage">
+        All simulated parameters are within normal operating limits.
+    </p>
+
+    <div class="alert-response">
+        <span>Protection Response</span>
+        <strong id="alertResponse">Load ON</strong>
+    </div>
+</div>
+
+
+
+    </div>
+
+</div>
+
+    </div>
+    
+<!-- System Configuration -->
+<div class="configuration-section">
+
+    <h3>System Configuration</h3>
+
+    <div class="configuration-grid">
+
+        <div class="config-card">
+            <span>Input Supply</span>
+            <strong>12V DC</strong>
+        </div>
+
+        <div class="config-card">
+            <span>Protection Circuit</span>
+            <strong>Fuse + TVS + Reverse Polarity</strong>
+        </div>
+
+        <div class="config-card">
+            <span>Voltage Regulator</span>
+            <strong>LM2596S-3.3</strong>
+        </div>
+
+        <div class="config-card">
+            <span>Current Sensor</span>
+            <strong>INA219</strong>
+        </div>
+
+        <div class="config-card">
+            <span>Temperature Sensor</span>
+            <strong>TMP102</strong>
+        </div>
+
+        <div class="config-card">
+            <span>Microcontroller</span>
+            <strong>ESP32-WROOM-32E</strong>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="event-section">
+    <h3>System Event History</h3>
+    
+<button class="export-btn" onclick="exportFaultReport()">
+    Download Fault Report (CSV)
+</button>
+
+
+    <div id="eventLog" class="event-log">
+        <div class="event-item">
+            <span>System initialized</span>
+            <span class="event-normal">NORMAL</span>
+        </div>
+    </div>
+</div>
+
+ 
+
+   
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
